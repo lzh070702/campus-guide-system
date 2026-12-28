@@ -1,0 +1,23 @@
+# 编译产物
+/campus-guide
+/campus-guide.exe
+/campus-guide-system
+/campus-guide-system.exe
+
+# 本地 Go 缓存
+/.gocache/
+
+# 测试和覆盖率产物
+*.test
+*.out
+
+# 日志和临时文件
+*.log
+*.tmp
+*.swp
+
+# 编辑器和系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

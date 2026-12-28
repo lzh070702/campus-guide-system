@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校园导游图系统</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" role="img">
+            <path d="M16 3.5c-4.7 0-8.5 3.6-8.5 8.1 0 5.8 7.2 15.6 7.7 16.2a1 1 0 0 0 1.6 0c.5-.6 7.7-10.4 7.7-16.2 0-4.5-3.8-8.1-8.5-8.1Zm0 11.2a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2Z"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>校园导游图系统</h1>
+          <p>西安邮电大学 · 长安校区</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="mode-pill" id="modePill">查看模式</span>
+        <button class="button button-outline" id="editModeButton" type="button">进入编辑</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="map-panel" id="mapPanel" aria-label="校园地图">
+        <div class="map-head">
+          <div class="map-heading">
+            <p class="eyebrow">校园导览</p>
+            <h2>校园地图</h2>
+          </div>
+          <div class="map-toolbar" id="editToolbar" hidden aria-label="地图编辑工具">
+            <button class="tool-button" id="addNodeTool" type="button">＋ 添加节点</button>
+            <button class="tool-button" id="addShapeTool" type="button" disabled>＋ 添加形状点</button>
+            <button class="tool-button" id="deleteShapeTool" type="button" disabled>删除形状点</button>
+            <button class="tool-button" id="cancelToolButton" type="button" hidden>取消</button>
+          </div>
+        </div>
+
+        <div class="map-viewport" id="mapViewport">
+          <div class="map-canvas" id="mapCanvas">
+            <img class="map-image" id="mapImage" src="/assets/campus-map.jpg"
+                 alt="西安邮电大学长安校区平面图" draggable="false">
+            <svg class="map-svg" id="mapSvg" role="img" aria-label="校园地图叠加层"></svg>
+            <div class="map-empty" id="mapEmpty" hidden>
+              <strong>地图上还没有数据</strong>
+              <span>在右侧“景点”中添加景点，或进入编辑模式添加节点。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-foot">
+          <p class="map-hint" id="mapHint">查看模式下可查询路线；进入编辑模式后可拖动节点、调整道路形状。</p>
+          <span class="selection-chip" id="selectionChip" hidden></span>
+        </div>
+
+        <form class="node-inspector" id="nodeInspector" hidden novalidate>
+          <div class="inspector-head">
+            <div>
+              <span class="eyebrow">地图节点</span>
+              <h3 id="inspectorTitle">节点</h3>
+            </div>
+            <button class="icon-button" id="inspectorClose" type="button" aria-label="关闭节点属性">×</button>
+          </div>
+          <p class="inspector-note">此节点用于连接道路，不会出现在景点列表中。</p>
+          <label class="field">
+            <span>名称（可选）</span>
+            <input id="inspectorName" type="text" maxlength="80" autocomplete="off">
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>X 坐标</span>
+              <input id="inspectorX" type="number" min="0" step="0.1">
+            </label>
+            <label class="field">
+              <span>Y 坐标</span>
+              <input id="inspectorY" type="number" min="0" step="0.1">
+            </label>
+          </div>
+          <div class="inspector-actions">
+            <button class="button button-primary button-small" id="inspectorSave" type="submit">保存</button>
+            <button class="button button-danger-ghost button-small" id="inspectorDelete" type="button">删除节点</button>
+          </div>
+          <p class="form-error" id="inspectorError" role="alert"></p>
+        </form>
+      </section>
+
+      <aside class="sidebar" aria-label="校园导游操作面板">
+        <nav class="tabs" id="tabs" role="tablist" aria-label="功能面板">
+          <button class="tab is-active" type="button" data-tab="attractions" role="tab" aria-selected="true">
+            景点<span class="tab-count" id="attractionCount">0</span>
+          </button>
+          <button class="tab" type="button" data-tab="roads" role="tab" aria-selected="false">
+            道路<span class="tab-count" id="roadCount">0</span>
+          </button>
+          <button class="tab" type="button" data-tab="route" role="tab" aria-selected="false">路线</button>
+        </nav>
+
+        <section class="tab-panel is-active" data-panel="attractions" id="tabAttractions" role="tabpanel">
+          <div class="panel-toolbar">
+            <label class="search-field">
+              <span class="sr-only">搜索景点</span>
+              <input id="attractionSearch" type="search" placeholder="按名称搜索，或输入 N1" autocomplete="off">
+            </label>
+            <button class="button button-primary button-small" id="addAttractionButton" type="button">＋ 新增</button>
+          </div>
+          <p class="panel-note">景点会显示在地图上；删除景点时，与之相连的道路会一并删除。</p>
+          <div class="card-list" id="attractionList"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="roads" id="tabRoads" role="tabpanel" hidden>
+          <div class="panel-toolbar">
+            <label class="search-field">
+              <span class="sr-only">搜索道路</span>
+              <input id="roadSearch" type="search" placeholder="道路、端点 N1 或编号 R1" autocomplete="off">
+            </label>
+            <button class="button button-primary button-small" id="addRoadButton" type="button">＋ 新增</button>
+          </div>
+          <p class="panel-note">道路默认双向；同一对节点之间可以存在多条道路。</p>
+          <div class="card-list" id="roadList"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="route" id="tabRoute" role="tabpanel" hidden>
+          <form class="route-form" id="routeForm" novalidate>
+            <div class="field-row">
+              <label class="field">
+                <span>起点景点</span>
+                <select id="routeFrom"></select>
+              </label>
+              <label class="field">
+                <span>终点景点</span>
+                <select id="routeTo"></select>
+              </label>
+            </div>
+            <fieldset class="metric-group">
+              <legend>评价标准</legend>
+              <label class="metric-option">
+                <input type="radio" name="metric" value="distance" checked>
+                <span class="metric-card">
+                  <strong>距离最短</strong>
+                  <small>总路程最小</small>
+                </span>
+              </label>
+              <label class="metric-option">
+                <input type="radio" name="metric" value="beauty">
+                <span class="metric-card">
+                  <strong>景色最美</strong>
+                  <small>沿途景色评分最高</small>
+                </span>
+              </label>
+              <label class="metric-option">
+                <input type="radio" name="metric" value="shade">
+                <span class="metric-card">
+                  <strong>绿荫最多</strong>
+                  <small>沿途绿荫评分最高</small>
+                </span>
+              </label>
+            </fieldset>
+            <div class="route-actions">
+              <button class="button button-primary" id="routeSubmit" type="submit">查询路线</button>
+              <button class="button button-ghost" id="routeClear" type="button">清除</button>
+            </div>
+            <p class="form-error" id="routeError" role="alert"></p>
+          </form>
+          <div class="route-result" id="routeResult" aria-live="polite"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog class="dialog" id="nodeDialog">
+    <form class="dialog-card" id="nodeForm" novalidate>
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">景点信息</p>
+          <h2 id="nodeDialogTitle">新增景点</h2>
+        </div>
+        <button class="icon-button" id="nodeDialogClose" type="button" aria-label="关闭">×</button>
+      </div>
+      <input id="nodeId" type="hidden">
+      <label class="field">
+        <span>景点名称 <em>*</em></span>
+        <input id="nodeName" type="text" maxlength="80" required autocomplete="off">
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>类别</span>
+          <input id="nodeCategory" type="text" maxlength="40" placeholder="如：教学、生活、景观" autocomplete="off">
+        </label>
+      </div>
+      <label class="field">
+        <span>简介</span>
+        <textarea id="nodeDescription" rows="3" maxlength="500" placeholder="可填写景点介绍"></textarea>
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>X 坐标</span>
+          <input id="nodeX" type="number" min="0" step="0.1" required>
+        </label>
+        <label class="field">
+          <span>Y 坐标</span>
+          <input id="nodeY" type="number" min="0" step="0.1" required>
+        </label>
+      </div>
+      <p class="form-error" id="nodeError" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="button button-ghost" id="nodeCancel" type="button">取消</button>
+        <button class="button button-primary" id="nodeSubmit" type="submit">保存景点</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="roadDialog">
+    <form class="dialog-card" id="roadForm" novalidate>
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">道路信息</p>
+          <h2 id="roadDialogTitle">新增道路</h2>
+        </div>
+        <button class="icon-button" id="roadDialogClose" type="button" aria-label="关闭">×</button>
+      </div>
+      <input id="roadId" type="hidden">
+      <label class="field">
+        <span>道路名称（可选）</span>
+        <input id="roadName" type="text" maxlength="80" autocomplete="off">
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>起点节点</span>
+          <select id="roadFrom"></select>
+        </label>
+        <label class="field">
+          <span>终点节点</span>
+          <select id="roadTo"></select>
+        </label>
+      </div>
+      <button class="button button-ghost button-small" id="roadPickEndpoints" type="button">在地图上点选两端</button>
+      <div class="field-row field-row-3">
+        <label class="field">
+          <span>距离（米）</span>
+          <input id="roadDistance" type="number" min="1" step="1" required>
+        </label>
+        <label class="field">
+          <span>景色评分</span>
+          <input id="roadBeauty" type="number" min="0" max="100" step="1" required>
+        </label>
+        <label class="field">
+          <span>绿荫评分</span>
+          <input id="roadShade" type="number" min="0" max="100" step="1" required>
+        </label>
+      </div>
+      <div class="shape-info">
+        <div>
+          <span>道路形状点</span>
+          <strong id="roadShapeInfo">0 个</strong>
+        </div>
+        <p>保存后，在编辑模式下选中道路，可在图上添加、拖动或删除中间形状点。</p>
+      </div>
+      <p class="form-error" id="roadError" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="button button-ghost" id="roadCancel" type="button">取消</button>
+        <button class="button button-primary" id="roadSubmit" type="submit">保存道路</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
