@@ -88,14 +88,26 @@ func normalizeAndCheckDataset(data *Dataset) error {
 		if _, exists := roadIDs[road.ID]; exists {
 			return fmt.Errorf("道路编号 %d 重复", road.ID)
 		}
-		if _, exists := nodeIDs[road.From]; !exists {
-			return fmt.Errorf("道路 %d 引用了不存在的起点节点 %d", road.ID, road.From)
-		}
-		if _, exists := nodeIDs[road.To]; !exists {
-			return fmt.Errorf("道路 %d 引用了不存在的终点节点 %d", road.ID, road.To)
-		}
-		if road.From == road.To {
-			return fmt.Errorf("道路 %d 的两端不能是同一个节点", road.ID)
+		for index, segment := range road.Segments {
+			if _, exists := nodeIDs[segment.From]; !exists {
+				return fmt.Errorf(
+					"道路 %d 的第 %d 个路段引用了不存在的起点节点 %d",
+					road.ID,
+					index+1,
+					segment.From,
+				)
+			}
+			if _, exists := nodeIDs[segment.To]; !exists {
+				return fmt.Errorf(
+					"道路 %d 的第 %d 个路段引用了不存在的终点节点 %d",
+					road.ID,
+					index+1,
+					segment.To,
+				)
+			}
+			if segment.From == segment.To {
+				return fmt.Errorf("道路 %d 的第 %d 个路段两端不能是同一个节点", road.ID, index+1)
+			}
 		}
 		if err := validateStoredRoad(road); err != nil {
 			return err
@@ -130,13 +142,7 @@ func cloneDataset(data Dataset) Dataset {
 	}
 	copy(cloned.Nodes, data.Nodes)
 	for i, road := range data.Roads {
-		cloned.Roads[i] = road
-		if len(road.Shape) > 0 {
-			cloned.Roads[i].Shape = make([]Point, len(road.Shape))
-			copy(cloned.Roads[i].Shape, road.Shape)
-		} else {
-			cloned.Roads[i].Shape = nil
-		}
+		cloned.Roads[i] = cloneRoad(road)
 	}
 	return cloned
 }
@@ -170,13 +176,18 @@ func (s *Store) GetRoad(id int) (Road, error) {
 }
 
 func cloneRoad(road Road) Road {
-	if len(road.Shape) > 0 {
-		shape := make([]Point, len(road.Shape))
-		copy(shape, road.Shape)
-		road.Shape = shape
-	} else {
-		road.Shape = nil
+	segments := make([]RoadSegment, len(road.Segments))
+	for index, segment := range road.Segments {
+		segments[index] = segment
+		if len(segment.Shape) > 0 {
+			shape := make([]Point, len(segment.Shape))
+			copy(shape, segment.Shape)
+			segments[index].Shape = shape
+		} else {
+			segments[index].Shape = nil
+		}
 	}
+	road.Segments = segments
 	return road
 }
 
@@ -256,7 +267,7 @@ func (s *Store) DeleteNode(id int) (DeleteNodeResult, error) {
 	deletedRoads := make([]int, 0)
 	remainingRoads := make([]Road, 0, len(next.Roads))
 	for _, road := range next.Roads {
-		if road.From == id || road.To == id {
+		if road.ContainsNode(id) {
 			deletedRoads = append(deletedRoads, road.ID)
 			continue
 		}

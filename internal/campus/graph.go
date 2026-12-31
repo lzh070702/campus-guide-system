@@ -19,24 +19,47 @@ func (m Metric) Valid() bool {
 }
 
 type RouteResult struct {
-	Reachable bool   `json:"reachable"`
-	Metric    Metric `json:"metric"`
-	From      int    `json:"from"`
-	To        int    `json:"to"`
-	Nodes     []int  `json:"nodes"`
-	Roads     []int  `json:"roads"`
-	Distance  int    `json:"distance"`
-	Beauty    int    `json:"beauty"`
-	Shade     int    `json:"shade"`
-	Segments  int    `json:"segments"`
+	Reachable bool        `json:"reachable"`
+	Metric    Metric      `json:"metric"`
+	From      int         `json:"from"`
+	To        int         `json:"to"`
+	Nodes     []int       `json:"nodes"`
+	Steps     []RouteStep `json:"steps"`
+	Legs      []RouteLeg  `json:"legs"`
+	Distance  int         `json:"distance"`
+	Beauty    int         `json:"beauty"`
+	Shade     int         `json:"shade"`
+	Segments  int         `json:"segments"`
+	RoadCount int         `json:"roadCount"`
+}
+
+type RouteStep struct {
+	RoadID       int `json:"roadId"`
+	SegmentIndex int `json:"segmentIndex"`
+	From         int `json:"from"`
+	To           int `json:"to"`
+	Distance     int `json:"distance"`
+	Beauty       int `json:"beauty"`
+	Shade        int `json:"shade"`
+}
+
+type RouteLeg struct {
+	RoadID         int    `json:"roadId"`
+	Name           string `json:"name,omitempty"`
+	SegmentIndexes []int  `json:"segmentIndexes"`
+	SegmentCount   int    `json:"segmentCount"`
+	Distance       int    `json:"distance"`
+	Beauty         int    `json:"beauty"`
+	Shade          int    `json:"shade"`
 }
 
 type graphEdge struct {
-	roadID   int
-	to       int
-	distance int
-	beauty   int
-	shade    int
+	roadID       int
+	segmentIndex int
+	to           int
+	distance     int
+	beauty       int
+	shade        int
 }
 
 type graph struct {
@@ -54,38 +77,48 @@ func buildGraph(dataset Dataset) (*graph, error) {
 		result.nodes[node.ID] = node
 	}
 	for _, road := range dataset.Roads {
-		if _, ok := result.nodes[road.From]; !ok {
-			return nil, fmt.Errorf("道路 %d 的起点节点 %d 不存在", road.ID, road.From)
+		if len(road.Segments) == 0 {
+			return nil, fmt.Errorf("道路 %d 至少需要一个路段", road.ID)
 		}
-		if _, ok := result.nodes[road.To]; !ok {
-			return nil, fmt.Errorf("道路 %d 的终点节点 %d 不存在", road.ID, road.To)
+		for segmentIndex, segment := range road.Segments {
+			if _, ok := result.nodes[segment.From]; !ok {
+				return nil, fmt.Errorf("道路 %d 的第 %d 个路段的起点节点 %d 不存在", road.ID, segmentIndex+1, segment.From)
+			}
+			if _, ok := result.nodes[segment.To]; !ok {
+				return nil, fmt.Errorf("道路 %d 的第 %d 个路段的终点节点 %d 不存在", road.ID, segmentIndex+1, segment.To)
+			}
+			if segment.From == segment.To {
+				return nil, fmt.Errorf("道路 %d 的第 %d 个路段不能连接同一个节点", road.ID, segmentIndex+1)
+			}
+			if segment.Distance <= 0 {
+				return nil, fmt.Errorf("道路 %d 的第 %d 个路段的距离必须是正整数", road.ID, segmentIndex+1)
+			}
+			result.adj[segment.From] = append(result.adj[segment.From], graphEdge{
+				roadID:       road.ID,
+				segmentIndex: segmentIndex,
+				to:           segment.To,
+				distance:     segment.Distance,
+				beauty:       segment.Beauty,
+				shade:        segment.Shade,
+			})
+			result.adj[segment.To] = append(result.adj[segment.To], graphEdge{
+				roadID:       road.ID,
+				segmentIndex: segmentIndex,
+				to:           segment.From,
+				distance:     segment.Distance,
+				beauty:       segment.Beauty,
+				shade:        segment.Shade,
+			})
 		}
-		if road.From == road.To {
-			return nil, fmt.Errorf("道路 %d 不能连接同一个节点", road.ID)
-		}
-		if road.Distance <= 0 {
-			return nil, fmt.Errorf("道路 %d 的距离必须是正整数", road.ID)
-		}
-		result.adj[road.From] = append(result.adj[road.From], graphEdge{
-			roadID:   road.ID,
-			to:       road.To,
-			distance: road.Distance,
-			beauty:   road.Beauty,
-			shade:    road.Shade,
-		})
-		result.adj[road.To] = append(result.adj[road.To], graphEdge{
-			roadID:   road.ID,
-			to:       road.From,
-			distance: road.Distance,
-			beauty:   road.Beauty,
-			shade:    road.Shade,
-		})
 	}
 
 	for nodeID := range result.adj {
 		edges := result.adj[nodeID]
 		sort.Slice(edges, func(i, j int) bool {
 			if edges[i].roadID == edges[j].roadID {
+				if edges[i].segmentIndex != edges[j].segmentIndex {
+					return edges[i].segmentIndex < edges[j].segmentIndex
+				}
 				return edges[i].to < edges[j].to
 			}
 			return edges[i].roadID < edges[j].roadID
@@ -126,7 +159,8 @@ func FindRoute(dataset Dataset, from, to int, metric Metric) (RouteResult, error
 			From:      from,
 			To:        to,
 			Nodes:     []int{from},
-			Roads:     []int{},
+			Steps:     []RouteStep{},
+			Legs:      []RouteLeg{},
 		}, nil
 	}
 
@@ -145,41 +179,50 @@ func FindRoute(dataset Dataset, from, to int, metric Metric) (RouteResult, error
 			From:      from,
 			To:        to,
 			Nodes:     []int{},
-			Roads:     []int{},
+			Steps:     []RouteStep{},
+			Legs:      []RouteLeg{},
 		}, nil
 	}
 
+	steps, legs, err := buildRouteSteps(dataset, found)
+	if err != nil {
+		return RouteResult{}, err
+	}
 	return RouteResult{
 		Reachable: true,
 		Metric:    metric,
 		From:      from,
 		To:        to,
 		Nodes:     found.nodeIDs,
-		Roads:     found.roadIDs,
+		Steps:     steps,
+		Legs:      legs,
 		Distance:  found.distance,
 		Beauty:    found.beauty,
 		Shade:     found.shade,
 		Segments:  found.segments,
+		RoadCount: len(legs),
 	}, nil
 }
 
 type foundPath struct {
-	nodeIDs  []int
-	roadIDs  []int
-	distance int
-	beauty   int
-	shade    int
-	segments int
+	nodeIDs        []int
+	roadIDs        []int
+	segmentIndexes []int
+	distance       int
+	beauty         int
+	shade          int
+	segments       int
 }
 
 type pathLabel struct {
-	distance int
-	segments int
-	beauty   int
-	shade    int
-	nodes    []int
-	roads    []int
-	version  int
+	distance       int
+	segments       int
+	beauty         int
+	shade          int
+	nodes          []int
+	roads          []int
+	segmentIndexes []int
+	version        int
 }
 
 type labelHeapItem struct {
@@ -221,9 +264,10 @@ func shortestPath(g *graph, from, to int) (foundPath, bool) {
 	nextVersion := 0
 
 	startLabel := pathLabel{
-		nodes:   []int{from},
-		roads:   []int{},
-		version: 0,
+		nodes:          []int{from},
+		roads:          []int{},
+		segmentIndexes: []int{},
+		version:        0,
 	}
 	nextVersion++
 	startLabel.version = nextVersion
@@ -241,23 +285,25 @@ func shortestPath(g *graph, from, to int) (foundPath, bool) {
 		}
 		if item.node == to {
 			return foundPath{
-				nodeIDs:  current.nodes,
-				roadIDs:  current.roads,
-				distance: current.distance,
-				beauty:   current.beauty,
-				shade:    current.shade,
-				segments: current.segments,
+				nodeIDs:        current.nodes,
+				roadIDs:        current.roads,
+				segmentIndexes: current.segmentIndexes,
+				distance:       current.distance,
+				beauty:         current.beauty,
+				shade:          current.shade,
+				segments:       current.segments,
 			}, true
 		}
 
 		for _, edge := range g.adj[item.node] {
 			candidate := pathLabel{
-				distance: current.distance + edge.distance,
-				segments: current.segments + 1,
-				beauty:   current.beauty + edge.beauty,
-				shade:    current.shade + edge.shade,
-				nodes:    appendCopy(current.nodes, edge.to),
-				roads:    appendCopy(current.roads, edge.roadID),
+				distance:       current.distance + edge.distance,
+				segments:       current.segments + 1,
+				beauty:         current.beauty + edge.beauty,
+				shade:          current.shade + edge.shade,
+				nodes:          appendCopy(current.nodes, edge.to),
+				roads:          appendCopy(current.roads, edge.roadID),
+				segmentIndexes: appendCopy(current.segmentIndexes, edge.segmentIndex),
 			}
 			previous, exists := labels[edge.to]
 			if exists && comparePathLabels(candidate, previous) >= 0 {
@@ -337,17 +383,19 @@ func bestSimplePath(g *graph, from, to int, metric Metric) (foundPath, bool) {
 	visited := map[int]bool{from: true}
 	nodes := []int{from}
 	roads := []int{}
+	segmentIndexes := []int{}
 
 	var search func(node, distance, beauty, shade, segments int)
 	search = func(node, distance, beauty, shade, segments int) {
 		if node == to {
 			candidate := foundPath{
-				nodeIDs:  append([]int(nil), nodes...),
-				roadIDs:  append([]int(nil), roads...),
-				distance: distance,
-				beauty:   beauty,
-				shade:    shade,
-				segments: segments,
+				nodeIDs:        append([]int(nil), nodes...),
+				roadIDs:        append([]int(nil), roads...),
+				segmentIndexes: append([]int(nil), segmentIndexes...),
+				distance:       distance,
+				beauty:         beauty,
+				shade:          shade,
+				segments:       segments,
 			}
 			if !hasBest || betterFoundPath(candidate, best, metric) {
 				best = candidate
@@ -371,6 +419,7 @@ func bestSimplePath(g *graph, from, to int, metric Metric) (foundPath, bool) {
 			visited[edge.to] = true
 			nodes = append(nodes, edge.to)
 			roads = append(roads, edge.roadID)
+			segmentIndexes = append(segmentIndexes, edge.segmentIndex)
 			search(
 				edge.to,
 				distance+edge.distance,
@@ -378,6 +427,7 @@ func bestSimplePath(g *graph, from, to int, metric Metric) (foundPath, bool) {
 				shade+edge.shade,
 				segments+1,
 			)
+			segmentIndexes = segmentIndexes[:len(segmentIndexes)-1]
 			roads = roads[:len(roads)-1]
 			nodes = nodes[:len(nodes)-1]
 			delete(visited, edge.to)
@@ -386,6 +436,59 @@ func bestSimplePath(g *graph, from, to int, metric Metric) (foundPath, bool) {
 
 	search(from, 0, 0, 0, 0)
 	return best, hasBest
+}
+
+func buildRouteSteps(dataset Dataset, found foundPath) ([]RouteStep, []RouteLeg, error) {
+	if len(found.nodeIDs) != len(found.roadIDs)+1 {
+		return nil, nil, fmt.Errorf("路线节点数与路段数不一致")
+	}
+	if len(found.segmentIndexes) != len(found.roadIDs) {
+		return nil, nil, fmt.Errorf("路线路段索引数与路段数不一致")
+	}
+
+	roadsByID := make(map[int]Road, len(dataset.Roads))
+	for _, road := range dataset.Roads {
+		roadsByID[road.ID] = road
+	}
+
+	steps := make([]RouteStep, 0, len(found.roadIDs))
+	legs := make([]RouteLeg, 0)
+	for index, roadID := range found.roadIDs {
+		road, ok := roadsByID[roadID]
+		if !ok {
+			return nil, nil, fmt.Errorf("路线引用了不存在的道路 %d", roadID)
+		}
+		segmentIndex := found.segmentIndexes[index]
+		if segmentIndex < 0 || segmentIndex >= len(road.Segments) {
+			return nil, nil, fmt.Errorf("路线引用了道路 %d 的不存在的路段 %d", roadID, segmentIndex)
+		}
+		segment := road.Segments[segmentIndex]
+		step := RouteStep{
+			RoadID:       roadID,
+			SegmentIndex: segmentIndex,
+			From:         found.nodeIDs[index],
+			To:           found.nodeIDs[index+1],
+			Distance:     segment.Distance,
+			Beauty:       segment.Beauty,
+			Shade:        segment.Shade,
+		}
+		steps = append(steps, step)
+
+		if len(legs) == 0 || legs[len(legs)-1].RoadID != road.ID {
+			legs = append(legs, RouteLeg{
+				RoadID:         road.ID,
+				Name:           road.Name,
+				SegmentIndexes: []int{},
+			})
+		}
+		leg := &legs[len(legs)-1]
+		leg.SegmentIndexes = append(leg.SegmentIndexes, segmentIndex)
+		leg.SegmentCount = len(leg.SegmentIndexes)
+		leg.Distance += segment.Distance
+		leg.Beauty += segment.Beauty
+		leg.Shade += segment.Shade
+	}
+	return steps, legs, nil
 }
 
 func edgeScore(edge graphEdge, metric Metric) int {

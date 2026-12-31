@@ -37,6 +37,7 @@
           </div>
           <div class="map-toolbar" id="editToolbar" hidden aria-label="地图编辑工具">
             <button class="tool-button" id="addNodeTool" type="button">＋ 添加节点</button>
+            <button class="tool-button" id="insertRoadNodeTool" type="button" disabled>＋ 插入路口</button>
             <button class="tool-button" id="addShapeTool" type="button" disabled>＋ 添加形状点</button>
             <button class="tool-button" id="deleteShapeTool" type="button" disabled>删除形状点</button>
             <button class="tool-button" id="cancelToolButton" type="button" hidden>取消</button>
@@ -93,16 +94,16 @@
 
       <aside class="sidebar" aria-label="校园导游操作面板">
         <nav class="tabs" id="tabs" role="tablist" aria-label="功能面板">
-          <button class="tab is-active" type="button" data-tab="attractions" role="tab" aria-selected="true">
+          <button class="tab" type="button" data-tab="attractions" role="tab" aria-selected="false">
             景点<span class="tab-count" id="attractionCount">0</span>
           </button>
           <button class="tab" type="button" data-tab="roads" role="tab" aria-selected="false">
             道路<span class="tab-count" id="roadCount">0</span>
           </button>
-          <button class="tab" type="button" data-tab="route" role="tab" aria-selected="false">路线</button>
+          <button class="tab is-active" type="button" data-tab="route" role="tab" aria-selected="true">路线</button>
         </nav>
 
-        <section class="tab-panel is-active" data-panel="attractions" id="tabAttractions" role="tabpanel">
+        <section class="tab-panel" data-panel="attractions" id="tabAttractions" role="tabpanel" hidden>
           <div class="panel-toolbar">
             <label class="search-field">
               <span class="sr-only">搜索景点</span>
@@ -126,7 +127,7 @@
           <div class="card-list" id="roadList"></div>
         </section>
 
-        <section class="tab-panel" data-panel="route" id="tabRoute" role="tabpanel" hidden>
+        <section class="tab-panel is-active" data-panel="route" id="tabRoute" role="tabpanel">
           <form class="route-form" id="routeForm" novalidate>
             <div class="field-row">
               <label class="field">
@@ -137,6 +138,10 @@
                 <span>终点景点</span>
                 <select id="routeTo"></select>
               </label>
+            </div>
+            <div class="route-pick-actions">
+              <button class="button button-ghost button-small" id="routePickFrom" type="button">在地图上选起点</button>
+              <button class="button button-ghost button-small" id="routePickTo" type="button">在地图上选终点</button>
             </div>
             <fieldset class="metric-group">
               <legend>评价标准</legend>
@@ -232,37 +237,20 @@
         <span>道路名称（可选）</span>
         <input id="roadName" type="text" maxlength="80" autocomplete="off">
       </label>
-      <div class="field-row">
-        <label class="field">
-          <span>起点节点</span>
-          <select id="roadFrom"></select>
-        </label>
-        <label class="field">
-          <span>终点节点</span>
-          <select id="roadTo"></select>
-        </label>
+      <div class="road-segment-toolbar">
+        <div>
+          <span class="road-segment-title">道路节点与路段</span>
+          <p class="road-segment-note">同一道路的多个路段必须首尾相接；分叉道路请另建一条道路。</p>
+        </div>
+        <button class="button button-ghost button-small" id="roadAddSegment" type="button">＋ 添加路段</button>
       </div>
-      <button class="button button-ghost button-small" id="roadPickEndpoints" type="button">在地图上点选两端</button>
-      <div class="field-row field-row-3">
-        <label class="field">
-          <span>距离（米）</span>
-          <input id="roadDistance" type="number" min="1" step="1" required>
-        </label>
-        <label class="field">
-          <span>景色评分</span>
-          <input id="roadBeauty" type="number" min="0" max="100" step="1" required>
-        </label>
-        <label class="field">
-          <span>绿荫评分</span>
-          <input id="roadShade" type="number" min="0" max="100" step="1" required>
-        </label>
-      </div>
+      <div class="road-segments" id="roadSegments"></div>
       <div class="shape-info">
         <div>
           <span>道路形状点</span>
           <strong id="roadShapeInfo">0 个</strong>
         </div>
-        <p>保存后，在编辑模式下选中道路，可在图上添加、拖动或删除中间形状点。</p>
+        <p>保存后，在编辑模式下选中道路，可在图上添加、拖动或删除各路段中间的形状点。</p>
       </div>
       <p class="form-error" id="roadError" role="alert"></p>
       <div class="dialog-actions">

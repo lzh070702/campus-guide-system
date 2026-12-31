@@ -178,10 +178,10 @@ func (h *handler) listRoads(w http.ResponseWriter, r *http.Request) {
 
 	roads := make([]campus.Road, 0, len(snapshot.Roads))
 	for _, road := range snapshot.Roads {
-		if from > 0 && road.From != from && road.To != from {
+		if from > 0 && !road.ContainsNode(from) {
 			continue
 		}
-		if to > 0 && road.From != to && road.To != to {
+		if to > 0 && !road.ContainsNode(to) {
 			continue
 		}
 		if hasRoadID {
@@ -189,7 +189,7 @@ func (h *handler) listRoads(w http.ResponseWriter, r *http.Request) {
 				continue
 			}
 		} else if hasEndpointID {
-			if road.From != endpointID && road.To != endpointID {
+			if !road.ContainsNode(endpointID) {
 				continue
 			}
 		} else if needle != "" && !roadMatches(road, nodesByID, needle) {
@@ -307,11 +307,13 @@ func nodeMatches(node campus.Node, needle string) bool {
 
 func roadMatches(road campus.Road, nodesByID map[int]campus.Node, needle string) bool {
 	candidates := []string{road.Name}
-	if node, ok := nodesByID[road.From]; ok {
-		candidates = append(candidates, node.Name)
-	}
-	if node, ok := nodesByID[road.To]; ok {
-		candidates = append(candidates, node.Name)
+	for _, segment := range road.Segments {
+		if node, ok := nodesByID[segment.From]; ok {
+			candidates = append(candidates, node.Name)
+		}
+		if node, ok := nodesByID[segment.To]; ok {
+			candidates = append(candidates, node.Name)
+		}
 	}
 	for _, candidate := range candidates {
 		if strings.Contains(strings.ToLower(candidate), needle) {

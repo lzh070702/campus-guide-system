@@ -632,9 +632,9 @@ button {
   opacity: 0.94;
 }
 
-.route-halo {
+.route-chevron {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.92);
+  stroke: rgba(255, 255, 255, 0.94);
   stroke-linecap: round;
   stroke-linejoin: round;
   pointer-events: none;
@@ -646,7 +646,7 @@ button {
 
 .node .node-dot {
   stroke: #fff;
-  stroke-width: 2;
+  stroke-width: 1.5;
   transition: stroke 0.16s ease;
 }
 
@@ -662,7 +662,7 @@ button {
 .junction-node .node-dot {
   fill: #fff;
   stroke: #8b9d90;
-  stroke-width: 2;
+  stroke-width: 1.5;
 }
 
 .node-label {
@@ -672,7 +672,7 @@ button {
   font-weight: 700;
   paint-order: stroke;
   stroke: rgba(255, 255, 255, 0.94);
-  stroke-width: 4px;
+  stroke-width: 2.5px;
   stroke-linejoin: round;
   pointer-events: none;
   user-select: none;
@@ -989,6 +989,22 @@ button {
   gap: 13px;
 }
 
+.route-pick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.route-pick-actions .button {
+  flex: 1 1 130px;
+}
+
+.route-pick-actions .button.is-active {
+  border-color: var(--route);
+  background: #fdf1e8;
+  color: #a3541c;
+}
+
 .metric-group {
   display: flex;
   flex-direction: column;
@@ -1241,6 +1257,62 @@ button {
   margin-top: 1px;
 }
 
+.road-segment-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.road-segment-title {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.road-segment-note {
+  max-width: 330px;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.road-segments {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.road-segment-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 11px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.road-segment-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.road-segment-head strong {
+  font-size: 0.8rem;
+}
+
+.road-segment-card > .button {
+  align-self: flex-start;
+}
+
 .shape-info {
   display: flex;
   flex-direction: column;
@@ -1445,6 +1517,11 @@ button {
 
   .dialog-card {
     padding: 18px;
+  }
+
+  .road-segment-toolbar {
+    align-items: stretch;
+    flex-direction: column;
   }
 
   .toast-container {

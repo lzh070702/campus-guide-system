@@ -32,14 +32,27 @@ type Node struct {
 }
 
 type Road struct {
-	ID       int     `json:"id"`
-	Name     string  `json:"name,omitempty"`
+	ID       int           `json:"id"`
+	Name     string        `json:"name,omitempty"`
+	Segments []RoadSegment `json:"segments"`
+}
+
+type RoadSegment struct {
 	From     int     `json:"from"`
 	To       int     `json:"to"`
 	Distance int     `json:"distance"`
 	Beauty   int     `json:"beauty"`
 	Shade    int     `json:"shade"`
 	Shape    []Point `json:"shape,omitempty"`
+}
+
+func (road Road) ContainsNode(nodeID int) bool {
+	for _, segment := range road.Segments {
+		if segment.From == nodeID || segment.To == nodeID {
+			return true
+		}
+	}
+	return false
 }
 
 type NodeInput struct {
@@ -52,13 +65,8 @@ type NodeInput struct {
 }
 
 type RoadInput struct {
-	Name     string  `json:"name"`
-	From     int     `json:"from"`
-	To       int     `json:"to"`
-	Distance int     `json:"distance"`
-	Beauty   int     `json:"beauty"`
-	Shade    int     `json:"shade"`
-	Shape    []Point `json:"shape"`
+	Name     string        `json:"name"`
+	Segments []RoadSegment `json:"segments"`
 }
 
 type Dataset struct {

@@ -53,30 +53,57 @@ func normalizeNodeInput(input NodeInput, nodeType NodeType) (Node, error) {
 }
 
 func normalizeRoadInput(input RoadInput, nodesByID map[int]Node) (Road, error) {
-	if input.From <= 0 || input.To <= 0 {
-		return Road{}, validationf("道路端点必须是有效节点")
-	}
-	if input.From == input.To {
-		return Road{}, validationf("道路两端不能是同一个节点")
-	}
-	if _, ok := nodesByID[input.From]; !ok {
-		return Road{}, validationf("起点节点 %d 不存在", input.From)
-	}
-	if _, ok := nodesByID[input.To]; !ok {
-		return Road{}, validationf("终点节点 %d 不存在", input.To)
-	}
-	if input.Distance <= 0 {
-		return Road{}, validationf("距离必须是正整数")
-	}
-	if input.Beauty < 0 || input.Beauty > 100 {
-		return Road{}, validationf("景色评分必须在 0～100 之间")
-	}
-	if input.Shade < 0 || input.Shade > 100 {
-		return Road{}, validationf("绿荫评分必须在 0～100 之间")
-	}
-
 	road := Road{
 		Name:     strings.TrimSpace(input.Name),
+		Segments: make([]RoadSegment, 0, len(input.Segments)),
+	}
+	if len(input.Segments) == 0 {
+		return Road{}, validationf("道路至少需要一个路段")
+	}
+	for index, inputSegment := range input.Segments {
+		segment, err := normalizeRoadSegment(inputSegment, nodesByID, index)
+		if err != nil {
+			return Road{}, err
+		}
+		road.Segments = append(road.Segments, segment)
+	}
+	for index := 1; index < len(road.Segments); index++ {
+		if road.Segments[index-1].To != road.Segments[index].From {
+			return Road{}, validationf(
+				"第 %d 个路段的起点必须等于第 %d 个路段的终点",
+				index+1,
+				index,
+			)
+		}
+	}
+	return road, nil
+}
+
+func normalizeRoadSegment(input RoadSegment, nodesByID map[int]Node, index int) (RoadSegment, error) {
+	label := fmt.Sprintf("第 %d 个路段", index+1)
+	if input.From <= 0 || input.To <= 0 {
+		return RoadSegment{}, validationf("%s的端点必须是有效节点", label)
+	}
+	if input.From == input.To {
+		return RoadSegment{}, validationf("%s的两端不能是同一个节点", label)
+	}
+	if _, ok := nodesByID[input.From]; !ok {
+		return RoadSegment{}, validationf("%s的起点节点 %d 不存在", label, input.From)
+	}
+	if _, ok := nodesByID[input.To]; !ok {
+		return RoadSegment{}, validationf("%s的终点节点 %d 不存在", label, input.To)
+	}
+	if input.Distance <= 0 {
+		return RoadSegment{}, validationf("%s的距离必须是正整数", label)
+	}
+	if input.Beauty < 0 || input.Beauty > 100 {
+		return RoadSegment{}, validationf("%s的景色评分必须在 0～100 之间", label)
+	}
+	if input.Shade < 0 || input.Shade > 100 {
+		return RoadSegment{}, validationf("%s的绿荫评分必须在 0～100 之间", label)
+	}
+
+	segment := RoadSegment{
 		From:     input.From,
 		To:       input.To,
 		Distance: input.Distance,
@@ -84,15 +111,15 @@ func normalizeRoadInput(input RoadInput, nodesByID map[int]Node) (Road, error) {
 		Shade:    input.Shade,
 	}
 	if len(input.Shape) > 0 {
-		road.Shape = make([]Point, len(input.Shape))
+		segment.Shape = make([]Point, len(input.Shape))
 		for i, point := range input.Shape {
 			if err := validatePoint(point.X, point.Y); err != nil {
-				return Road{}, validationf("形状点 %d：%s", i+1, err.Error())
+				return RoadSegment{}, validationf("%s的形状点 %d：%s", label, i+1, err.Error())
 			}
-			road.Shape[i] = point
+			segment.Shape[i] = point
 		}
 	}
-	return road, nil
+	return segment, nil
 }
 
 func validateStoredNode(node Node) error {
@@ -112,18 +139,35 @@ func validateStoredNode(node Node) error {
 }
 
 func validateStoredRoad(road Road) error {
-	if road.Distance <= 0 {
-		return fmt.Errorf("道路 %d 的距离不是正整数", road.ID)
+	if len(road.Segments) == 0 {
+		return fmt.Errorf("道路 %d 至少需要一个路段", road.ID)
 	}
-	if road.Beauty < 0 || road.Beauty > 100 {
-		return fmt.Errorf("道路 %d 的景色评分超出范围", road.ID)
+	if road.Name != strings.TrimSpace(road.Name) {
+		return fmt.Errorf("道路 %d 的名称包含首尾空白", road.ID)
 	}
-	if road.Shade < 0 || road.Shade > 100 {
-		return fmt.Errorf("道路 %d 的绿荫评分超出范围", road.ID)
-	}
-	for i, point := range road.Shape {
-		if err := validatePoint(point.X, point.Y); err != nil {
-			return fmt.Errorf("道路 %d 的形状点 %d：%s", road.ID, i+1, err.Error())
+	for index, segment := range road.Segments {
+		if index > 0 && road.Segments[index-1].To != segment.From {
+			return fmt.Errorf("道路 %d 的第 %d 个路段未与上一路段连接", road.ID, index+1)
+		}
+		if segment.Distance <= 0 {
+			return fmt.Errorf("道路 %d 的第 %d 个路段的距离不是正整数", road.ID, index+1)
+		}
+		if segment.Beauty < 0 || segment.Beauty > 100 {
+			return fmt.Errorf("道路 %d 的第 %d 个路段的景色评分超出范围", road.ID, index+1)
+		}
+		if segment.Shade < 0 || segment.Shade > 100 {
+			return fmt.Errorf("道路 %d 的第 %d 个路段的绿荫评分超出范围", road.ID, index+1)
+		}
+		for pointIndex, point := range segment.Shape {
+			if err := validatePoint(point.X, point.Y); err != nil {
+				return fmt.Errorf(
+					"道路 %d 的第 %d 个路段的形状点 %d：%s",
+					road.ID,
+					index+1,
+					pointIndex+1,
+					err.Error(),
+				)
+			}
 		}
 	}
 	return nil
