@@ -841,50 +841,50 @@
           "from": 2,
           "to": 90,
           "distance": 36,
-          "beauty": 4,
-          "shade": 4
+          "beauty": 54,
+          "shade": 54
         },
         {
           "from": 90,
           "to": 84,
           "distance": 61,
-          "beauty": 6,
-          "shade": 6
+          "beauty": 21,
+          "shade": 77
         },
         {
           "from": 84,
           "to": 49,
           "distance": 69,
-          "beauty": 7,
-          "shade": 7
+          "beauty": 53,
+          "shade": 27
         },
         {
           "from": 49,
           "to": 34,
           "distance": 133,
-          "beauty": 14,
-          "shade": 14
+          "beauty": 94,
+          "shade": 59
         },
         {
           "from": 34,
           "to": 39,
           "distance": 79,
-          "beauty": 8,
-          "shade": 8
+          "beauty": 44,
+          "shade": 36
         },
         {
           "from": 39,
           "to": 38,
           "distance": 59,
-          "beauty": 6,
-          "shade": 6
+          "beauty": 35,
+          "shade": 21
         },
         {
           "from": 38,
           "to": 33,
           "distance": 48,
-          "beauty": 5,
-          "shade": 5
+          "beauty": 53,
+          "shade": 66
         }
       ]
     },
@@ -896,57 +896,57 @@
           "from": 56,
           "to": 87,
           "distance": 90,
-          "beauty": 22,
-          "shade": 22
+          "beauty": 86,
+          "shade": 84
         },
         {
           "from": 87,
           "to": 34,
           "distance": 28,
-          "beauty": 18,
-          "shade": 18
+          "beauty": 94,
+          "shade": 51
         },
         {
           "from": 34,
           "to": 57,
           "distance": 72,
-          "beauty": 3,
-          "shade": 3
+          "beauty": 60,
+          "shade": 86
         },
         {
           "from": 57,
           "to": 70,
           "distance": 52,
-          "beauty": 2,
-          "shade": 2
+          "beauty": 35,
+          "shade": 87
         },
         {
           "from": 70,
           "to": 58,
           "distance": 78,
-          "beauty": 3,
-          "shade": 3
+          "beauty": 38,
+          "shade": 27
         },
         {
           "from": 58,
           "to": 36,
           "distance": 31,
-          "beauty": 2,
-          "shade": 2
+          "beauty": 83,
+          "shade": 36
         },
         {
           "from": 36,
           "to": 67,
           "distance": 30,
-          "beauty": 25,
-          "shade": 25
+          "beauty": 39,
+          "shade": 88
         },
         {
           "from": 67,
           "to": 5,
           "distance": 33,
-          "beauty": 25,
-          "shade": 25
+          "beauty": 21,
+          "shade": 72
         }
       ]
     },
@@ -958,22 +958,22 @@
           "from": 36,
           "to": 59,
           "distance": 49,
-          "beauty": 17,
-          "shade": 17
+          "beauty": 43,
+          "shade": 47
         },
         {
           "from": 59,
           "to": 37,
           "distance": 94,
-          "beauty": 21,
-          "shade": 21
+          "beauty": 67,
+          "shade": 66
         },
         {
           "from": 37,
           "to": 35,
           "distance": 45,
-          "beauty": 12,
-          "shade": 12
+          "beauty": 60,
+          "shade": 22
         }
       ]
     },
@@ -985,29 +985,29 @@
           "from": 38,
           "to": 75,
           "distance": 76,
-          "beauty": 17,
-          "shade": 17
+          "beauty": 92,
+          "shade": 57
         },
         {
           "from": 75,
           "to": 60,
           "distance": 65,
-          "beauty": 14,
-          "shade": 14
+          "beauty": 47,
+          "shade": 45
         },
         {
           "from": 60,
           "to": 88,
           "distance": 33,
-          "beauty": 8,
-          "shade": 8
+          "beauty": 26,
+          "shade": 27
         },
         {
           "from": 88,
           "to": 37,
           "distance": 57,
-          "beauty": 11,
-          "shade": 11
+          "beauty": 66,
+          "shade": 55
         }
       ]
     },
@@ -1019,50 +1019,50 @@
           "from": 40,
           "to": 52,
           "distance": 36,
-          "beauty": 8,
-          "shade": 8
+          "beauty": 56,
+          "shade": 44
         },
         {
           "from": 52,
           "to": 53,
           "distance": 73,
-          "beauty": 11,
-          "shade": 11
+          "beauty": 94,
+          "shade": 93
         },
         {
           "from": 53,
           "to": 85,
           "distance": 47,
-          "beauty": 6,
-          "shade": 6
+          "beauty": 26,
+          "shade": 59
         },
         {
           "from": 85,
           "to": 54,
           "distance": 29,
-          "beauty": 4,
-          "shade": 4
+          "beauty": 80,
+          "shade": 22
         },
         {
           "from": 54,
           "to": 86,
           "distance": 45,
-          "beauty": 6,
-          "shade": 6
+          "beauty": 31,
+          "shade": 87
         },
         {
           "from": 86,
           "to": 55,
           "distance": 31,
-          "beauty": 4,
-          "shade": 4
+          "beauty": 43,
+          "shade": 48
         },
         {
           "from": 55,
           "to": 39,
           "distance": 103,
-          "beauty": 11,
-          "shade": 11
+          "beauty": 78,
+          "shade": 49
         }
       ]
     },
@@ -1073,8 +1073,8 @@
           "from": 40,
           "to": 42,
           "distance": 61,
-          "beauty": 14,
-          "shade": 14,
+          "beauty": 26,
+          "shade": 23,
           "shape": [
             {
               "x": 238.2,
@@ -1086,8 +1086,8 @@
           "from": 42,
           "to": 43,
           "distance": 45,
-          "beauty": 17,
-          "shade": 17,
+          "beauty": 78,
+          "shade": 33,
           "shape": [
             {
               "x": 251.7,
@@ -1099,8 +1099,8 @@
           "from": 43,
           "to": 44,
           "distance": 67,
-          "beauty": 12,
-          "shade": 12,
+          "beauty": 86,
+          "shade": 39,
           "shape": [
             {
               "x": 289.9,
@@ -1116,8 +1116,8 @@
           "from": 44,
           "to": 41,
           "distance": 53,
-          "beauty": 7,
-          "shade": 7,
+          "beauty": 79,
+          "shade": 66,
           "shape": [
             {
               "x": 295,
@@ -1129,8 +1129,8 @@
           "from": 41,
           "to": 40,
           "distance": 18,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 22,
+          "shade": 64
         }
       ]
     },
@@ -1141,22 +1141,22 @@
           "from": 41,
           "to": 77,
           "distance": 154,
-          "beauty": 31,
-          "shade": 31
+          "beauty": 42,
+          "shade": 92
         },
         {
           "from": 77,
           "to": 79,
           "distance": 66,
-          "beauty": 11,
-          "shade": 11
+          "beauty": 55,
+          "shade": 57
         },
         {
           "from": 79,
           "to": 24,
           "distance": 47,
-          "beauty": 8,
-          "shade": 8
+          "beauty": 93,
+          "shade": 54
         }
       ]
     },
@@ -1168,8 +1168,8 @@
           "from": 42,
           "to": 45,
           "distance": 76,
-          "beauty": 35,
-          "shade": 35,
+          "beauty": 41,
+          "shade": 86,
           "shape": [
             {
               "x": 204.3,
@@ -1181,8 +1181,8 @@
           "from": 45,
           "to": 121,
           "distance": 91,
-          "beauty": 15,
-          "shade": 15,
+          "beauty": 54,
+          "shade": 31,
           "shape": [
             {
               "x": 155.1,
@@ -1199,15 +1199,15 @@
           "from": 43,
           "to": 46,
           "distance": 46,
-          "beauty": 19,
-          "shade": 19
+          "beauty": 83,
+          "shade": 95
         },
         {
           "from": 46,
           "to": 1,
           "distance": 75,
-          "beauty": 31,
-          "shade": 31
+          "beauty": 43,
+          "shade": 79
         }
       ]
     },
@@ -1218,22 +1218,22 @@
           "from": 46,
           "to": 47,
           "distance": 53,
-          "beauty": 26,
-          "shade": 26
+          "beauty": 20,
+          "shade": 44
         },
         {
           "from": 47,
           "to": 45,
           "distance": 66,
-          "beauty": 24,
-          "shade": 24
+          "beauty": 22,
+          "shade": 28
         },
         {
           "from": 45,
           "to": 12,
           "distance": 30,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 62,
+          "shade": 77
         }
       ]
     },
@@ -1244,15 +1244,15 @@
           "from": 46,
           "to": 48,
           "distance": 95,
-          "beauty": 34,
-          "shade": 34
+          "beauty": 90,
+          "shade": 78
         },
         {
           "from": 48,
           "to": 26,
           "distance": 37,
-          "beauty": 16,
-          "shade": 16
+          "beauty": 81,
+          "shade": 46
         }
       ]
     },
@@ -1264,8 +1264,8 @@
           "from": 44,
           "to": 50,
           "distance": 79,
-          "beauty": 14,
-          "shade": 14,
+          "beauty": 72,
+          "shade": 26,
           "shape": [
             {
               "x": 336.5,
@@ -1277,15 +1277,15 @@
           "from": 50,
           "to": 76,
           "distance": 37,
-          "beauty": 3,
-          "shade": 3
+          "beauty": 54,
+          "shade": 36
         },
         {
           "from": 76,
           "to": 82,
           "distance": 270,
-          "beauty": 25,
-          "shade": 25,
+          "beauty": 23,
+          "shade": 49,
           "shape": [
             {
               "x": 423.8,
@@ -1305,15 +1305,15 @@
           "from": 82,
           "to": 83,
           "distance": 41,
-          "beauty": 3,
-          "shade": 3
+          "beauty": 75,
+          "shade": 78
         },
         {
           "from": 83,
           "to": 49,
           "distance": 69,
-          "beauty": 5,
-          "shade": 5
+          "beauty": 21,
+          "shade": 45
         }
       ]
     },
@@ -1324,15 +1324,15 @@
           "from": 26,
           "to": 51,
           "distance": 24,
-          "beauty": 17,
-          "shade": 17
+          "beauty": 86,
+          "shade": 51
         },
         {
           "from": 51,
           "to": 50,
           "distance": 97,
-          "beauty": 33,
-          "shade": 33
+          "beauty": 22,
+          "shade": 79
         }
       ]
     },
@@ -1343,8 +1343,8 @@
           "from": 12,
           "to": 13,
           "distance": 57,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 41,
+          "shade": 59
         }
       ]
     },
@@ -1355,8 +1355,8 @@
           "from": 13,
           "to": 52,
           "distance": 133,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 60,
+          "shade": 51
         }
       ]
     },
@@ -1367,8 +1367,8 @@
           "from": 14,
           "to": 53,
           "distance": 64,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 20,
+          "shade": 54
         }
       ]
     },
@@ -1379,8 +1379,8 @@
           "from": 15,
           "to": 54,
           "distance": 61,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 69,
+          "shade": 65
         }
       ]
     },
@@ -1391,8 +1391,8 @@
           "from": 16,
           "to": 55,
           "distance": 64,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 36,
+          "shade": 34
         }
       ]
     },
@@ -1403,8 +1403,8 @@
           "from": 39,
           "to": 18,
           "distance": 118,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 94,
+          "shade": 54
         }
       ]
     },
@@ -1415,8 +1415,8 @@
           "from": 57,
           "to": 18,
           "distance": 83,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 81,
+          "shade": 39
         }
       ]
     },
@@ -1427,8 +1427,8 @@
           "from": 58,
           "to": 18,
           "distance": 112,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 26,
+          "shade": 85
         }
       ]
     },
@@ -1439,8 +1439,8 @@
           "from": 59,
           "to": 18,
           "distance": 116,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 51,
+          "shade": 34
         }
       ]
     },
@@ -1451,8 +1451,8 @@
           "from": 60,
           "to": 18,
           "distance": 72,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 58,
+          "shade": 93
         }
       ]
     },
@@ -1463,8 +1463,8 @@
           "from": 6,
           "to": 60,
           "distance": 41,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 40,
+          "shade": 69
         }
       ]
     },
@@ -1475,22 +1475,22 @@
           "from": 67,
           "to": 61,
           "distance": 42,
-          "beauty": 11,
-          "shade": 11
+          "beauty": 76,
+          "shade": 23
         },
         {
           "from": 61,
           "to": 62,
           "distance": 32,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 77,
+          "shade": 95
         },
         {
           "from": 62,
           "to": 66,
           "distance": 37,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 38,
+          "shade": 75
         }
       ]
     },
@@ -1501,22 +1501,22 @@
           "from": 67,
           "to": 63,
           "distance": 47,
-          "beauty": 21,
-          "shade": 21
+          "beauty": 34,
+          "shade": 53
         },
         {
           "from": 63,
           "to": 64,
           "distance": 34,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 27,
+          "shade": 59
         },
         {
           "from": 64,
           "to": 65,
           "distance": 34,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 90,
+          "shade": 27
         }
       ]
     },
@@ -1527,50 +1527,50 @@
           "from": 114,
           "to": 68,
           "distance": 47,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 57,
+          "shade": 75
         },
         {
           "from": 68,
           "to": 65,
           "distance": 78,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 39,
+          "shade": 26
         },
         {
           "from": 65,
           "to": 66,
           "distance": 90,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 40,
+          "shade": 63
         },
         {
           "from": 66,
           "to": 117,
           "distance": 91,
-          "beauty": 42,
-          "shade": 42
+          "beauty": 53,
+          "shade": 28
         },
         {
           "from": 117,
           "to": 8,
           "distance": 19,
-          "beauty": 8,
-          "shade": 8
+          "beauty": 43,
+          "shade": 38
         },
         {
           "from": 8,
           "to": 118,
           "distance": 18,
-          "beauty": 9,
-          "shade": 9
+          "beauty": 27,
+          "shade": 52
         },
         {
           "from": 118,
           "to": 113,
           "distance": 80,
-          "beauty": 41,
-          "shade": 41
+          "beauty": 30,
+          "shade": 57
         }
       ]
     },
@@ -1581,8 +1581,8 @@
           "from": 64,
           "to": 5,
           "distance": 44,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 75,
+          "shade": 64
         }
       ]
     },
@@ -1593,8 +1593,8 @@
           "from": 5,
           "to": 62,
           "distance": 43,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 78,
+          "shade": 88
         }
       ]
     },
@@ -1605,15 +1605,15 @@
           "from": 115,
           "to": 9,
           "distance": 73,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 39,
+          "shade": 45
         },
         {
           "from": 9,
           "to": 64,
           "distance": 78,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 47,
+          "shade": 36
         }
       ]
     },
@@ -1624,22 +1624,22 @@
           "from": 68,
           "to": 9,
           "distance": 36,
-          "beauty": 29,
-          "shade": 29
+          "beauty": 47,
+          "shade": 33
         },
         {
           "from": 9,
           "to": 69,
           "distance": 35,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 65,
+          "shade": 71
         },
         {
           "from": 69,
           "to": 63,
           "distance": 76,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 84,
+          "shade": 92
         }
       ]
     },
@@ -1650,8 +1650,8 @@
           "from": 63,
           "to": 59,
           "distance": 34,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 28,
+          "shade": 75
         }
       ]
     },
@@ -1662,15 +1662,15 @@
           "from": 70,
           "to": 73,
           "distance": 53,
-          "beauty": 30,
-          "shade": 30
+          "beauty": 49,
+          "shade": 82
         },
         {
           "from": 73,
           "to": 23,
           "distance": 42,
-          "beauty": 20,
-          "shade": 20
+          "beauty": 29,
+          "shade": 84
         }
       ]
     },
@@ -1681,15 +1681,15 @@
           "from": 58,
           "to": 72,
           "distance": 13,
-          "beauty": 5,
-          "shade": 5
+          "beauty": 85,
+          "shade": 65
         },
         {
           "from": 72,
           "to": 71,
           "distance": 175,
-          "beauty": 18,
-          "shade": 18,
+          "beauty": 60,
+          "shade": 23,
           "shape": [
             {
               "x": 297.5,
@@ -1701,8 +1701,8 @@
           "from": 71,
           "to": 19,
           "distance": 66,
-          "beauty": 27,
-          "shade": 27
+          "beauty": 74,
+          "shade": 91
         }
       ]
     },
@@ -1713,8 +1713,8 @@
           "from": 72,
           "to": 73,
           "distance": 85,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 31,
+          "shade": 53
         }
       ]
     },
@@ -1725,15 +1725,15 @@
           "from": 49,
           "to": 74,
           "distance": 85,
-          "beauty": 33,
-          "shade": 33
+          "beauty": 29,
+          "shade": 42
         },
         {
           "from": 74,
           "to": 71,
           "distance": 45,
-          "beauty": 17,
-          "shade": 17
+          "beauty": 61,
+          "shade": 58
         }
       ]
     },
@@ -1744,8 +1744,8 @@
           "from": 73,
           "to": 74,
           "distance": 112,
-          "beauty": 50,
-          "shade": 50,
+          "beauty": 60,
+          "shade": 27,
           "shape": [
             {
               "x": 259.4,
@@ -1762,8 +1762,8 @@
           "from": 75,
           "to": 6,
           "distance": 81,
-          "beauty": 50,
-          "shade": 50,
+          "beauty": 54,
+          "shade": 32,
           "shape": [
             {
               "x": 41.5,
@@ -1780,15 +1780,15 @@
           "from": 77,
           "to": 78,
           "distance": 72,
-          "beauty": 16,
-          "shade": 16
+          "beauty": 66,
+          "shade": 34
         },
         {
           "from": 78,
           "to": 76,
           "distance": 118,
-          "beauty": 34,
-          "shade": 34
+          "beauty": 26,
+          "shade": 26
         }
       ]
     },
@@ -1799,8 +1799,8 @@
           "from": 78,
           "to": 25,
           "distance": 56,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 60,
+          "shade": 65
         }
       ]
     },
@@ -1811,15 +1811,15 @@
           "from": 77,
           "to": 80,
           "distance": 39,
-          "beauty": 24,
-          "shade": 24
+          "beauty": 77,
+          "shade": 21
         },
         {
           "from": 80,
           "to": 25,
           "distance": 60,
-          "beauty": 26,
-          "shade": 26
+          "beauty": 74,
+          "shade": 54
         }
       ]
     },
@@ -1830,15 +1830,15 @@
           "from": 79,
           "to": 81,
           "distance": 46,
-          "beauty": 17,
-          "shade": 17
+          "beauty": 85,
+          "shade": 69
         },
         {
           "from": 81,
           "to": 27,
           "distance": 69,
-          "beauty": 33,
-          "shade": 33,
+          "beauty": 73,
+          "shade": 47,
           "shape": [
             {
               "x": 334.8,
@@ -1855,8 +1855,8 @@
           "from": 80,
           "to": 81,
           "distance": 48,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 88,
+          "shade": 76
         }
       ]
     },
@@ -1867,8 +1867,8 @@
           "from": 27,
           "to": 82,
           "distance": 53,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 63,
+          "shade": 84
         }
       ]
     },
@@ -1879,8 +1879,8 @@
           "from": 83,
           "to": 84,
           "distance": 44,
-          "beauty": 50,
-          "shade": 50,
+          "beauty": 92,
+          "shade": 45,
           "shape": [
             {
               "x": 384.8,
@@ -1897,8 +1897,8 @@
           "from": 85,
           "to": 77,
           "distance": 77,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 74,
+          "shade": 44
         }
       ]
     },
@@ -1909,15 +1909,15 @@
           "from": 86,
           "to": 56,
           "distance": 27,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 92,
+          "shade": 66
         },
         {
           "from": 56,
           "to": 79,
           "distance": 76,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 33,
+          "shade": 79
         }
       ]
     },
@@ -1928,8 +1928,8 @@
           "from": 87,
           "to": 24,
           "distance": 89,
-          "beauty": 50,
-          "shade": 50,
+          "beauty": 30,
+          "shade": 57,
           "shape": [
             {
               "x": 232.2,
@@ -1950,8 +1950,8 @@
           "from": 57,
           "to": 73,
           "distance": 76,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 40,
+          "shade": 75
         }
       ]
     },
@@ -1962,8 +1962,8 @@
           "from": 88,
           "to": 6,
           "distance": 68,
-          "beauty": 50,
-          "shade": 50,
+          "beauty": 53,
+          "shade": 56,
           "shape": [
             {
               "x": 47.5,
@@ -1980,8 +1980,8 @@
           "from": 17,
           "to": 89,
           "distance": 62,
-          "beauty": 50,
-          "shade": 50,
+          "beauty": 89,
+          "shade": 51,
           "shape": [
             {
               "x": 684,
@@ -1998,43 +1998,43 @@
           "from": 3,
           "to": 94,
           "distance": 25,
-          "beauty": 17,
-          "shade": 17
+          "beauty": 39,
+          "shade": 52
         },
         {
           "from": 94,
           "to": 93,
           "distance": 68,
-          "beauty": 33,
-          "shade": 33
+          "beauty": 30,
+          "shade": 82
         },
         {
           "from": 93,
           "to": 96,
           "distance": 20,
-          "beauty": 10,
-          "shade": 10
+          "beauty": 60,
+          "shade": 42
         },
         {
           "from": 96,
           "to": 95,
           "distance": 55,
-          "beauty": 19,
-          "shade": 19
+          "beauty": 30,
+          "shade": 30
         },
         {
           "from": 95,
           "to": 91,
           "distance": 56,
-          "beauty": 21,
-          "shade": 21
+          "beauty": 95,
+          "shade": 22
         },
         {
           "from": 91,
           "to": 92,
           "distance": 49,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 37,
+          "shade": 56
         }
       ]
     },
@@ -2045,8 +2045,8 @@
           "from": 90,
           "to": 94,
           "distance": 110,
-          "beauty": 50,
-          "shade": 50,
+          "beauty": 34,
+          "shade": 39,
           "shape": [
             {
               "x": 494.1,
@@ -2063,8 +2063,8 @@
           "from": 93,
           "to": 22,
           "distance": 102,
-          "beauty": 50,
-          "shade": 50,
+          "beauty": 25,
+          "shade": 77,
           "shape": [
             {
               "x": 606,
@@ -2076,8 +2076,8 @@
           "from": 22,
           "to": 95,
           "distance": 98,
-          "beauty": 50,
-          "shade": 50,
+          "beauty": 68,
+          "shade": 94,
           "shape": [
             {
               "x": 670.4,
@@ -2094,8 +2094,8 @@
           "from": 20,
           "to": 97,
           "distance": 76,
-          "beauty": 29,
-          "shade": 29,
+          "beauty": 72,
+          "shade": 65,
           "shape": [
             {
               "x": 723.8,
@@ -2107,57 +2107,57 @@
           "from": 97,
           "to": 17,
           "distance": 55,
-          "beauty": 21,
-          "shade": 21
+          "beauty": 86,
+          "shade": 35
         },
         {
           "from": 17,
           "to": 106,
           "distance": 62,
-          "beauty": 8,
-          "shade": 8
+          "beauty": 56,
+          "shade": 41
         },
         {
           "from": 106,
           "to": 107,
           "distance": 33,
-          "beauty": 4,
-          "shade": 4
+          "beauty": 83,
+          "shade": 24
         },
         {
           "from": 107,
           "to": 108,
           "distance": 16,
-          "beauty": 2,
-          "shade": 2
+          "beauty": 87,
+          "shade": 21
         },
         {
           "from": 108,
           "to": 109,
           "distance": 79,
-          "beauty": 11,
-          "shade": 11
+          "beauty": 27,
+          "shade": 88
         },
         {
           "from": 109,
           "to": 105,
           "distance": 107,
-          "beauty": 14,
-          "shade": 14
+          "beauty": 76,
+          "shade": 20
         },
         {
           "from": 105,
           "to": 110,
           "distance": 36,
-          "beauty": 5,
-          "shade": 5
+          "beauty": 88,
+          "shade": 30
         },
         {
           "from": 110,
           "to": 91,
           "distance": 44,
-          "beauty": 6,
-          "shade": 6
+          "beauty": 24,
+          "shade": 77
         }
       ]
     },
@@ -2168,57 +2168,57 @@
           "from": 97,
           "to": 98,
           "distance": 105,
-          "beauty": 16,
-          "shade": 16
+          "beauty": 21,
+          "shade": 62
         },
         {
           "from": 98,
           "to": 112,
           "distance": 51,
-          "beauty": 4,
-          "shade": 4
+          "beauty": 75,
+          "shade": 46
         },
         {
           "from": 112,
           "to": 99,
           "distance": 59,
-          "beauty": 5,
-          "shade": 5
+          "beauty": 87,
+          "shade": 80
         },
         {
           "from": 99,
           "to": 100,
           "distance": 34,
-          "beauty": 3,
-          "shade": 3
+          "beauty": 59,
+          "shade": 28
         },
         {
           "from": 100,
           "to": 102,
           "distance": 106,
-          "beauty": 8,
-          "shade": 8
+          "beauty": 77,
+          "shade": 71
         },
         {
           "from": 102,
           "to": 101,
           "distance": 96,
-          "beauty": 6,
-          "shade": 6
+          "beauty": 66,
+          "shade": 90
         },
         {
           "from": 101,
           "to": 111,
           "distance": 37,
-          "beauty": 2,
-          "shade": 2
+          "beauty": 84,
+          "shade": 95
         },
         {
           "from": 111,
           "to": 96,
           "distance": 40,
-          "beauty": 3,
-          "shade": 3
+          "beauty": 78,
+          "shade": 38
         }
       ]
     },
@@ -2229,8 +2229,8 @@
           "from": 102,
           "to": 103,
           "distance": 176,
-          "beauty": 31,
-          "shade": 31,
+          "beauty": 84,
+          "shade": 64,
           "shape": [
             {
               "x": 553.5,
@@ -2246,8 +2246,8 @@
           "from": 103,
           "to": 94,
           "distance": 75,
-          "beauty": 19,
-          "shade": 19
+          "beauty": 56,
+          "shade": 86
         }
       ]
     },
@@ -2258,15 +2258,15 @@
           "from": 103,
           "to": 21,
           "distance": 49,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 46,
+          "shade": 80
         },
         {
           "from": 21,
           "to": 101,
           "distance": 39,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 47,
+          "shade": 81
         }
       ]
     },
@@ -2277,8 +2277,8 @@
           "from": 100,
           "to": 107,
           "distance": 110,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 81,
+          "shade": 74
         }
       ]
     },
@@ -2289,8 +2289,8 @@
           "from": 101,
           "to": 105,
           "distance": 111,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 36,
+          "shade": 68
         }
       ]
     },
@@ -2301,8 +2301,8 @@
           "from": 99,
           "to": 106,
           "distance": 111,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 82,
+          "shade": 89
         }
       ]
     },
@@ -2313,8 +2313,8 @@
           "from": 108,
           "to": 10,
           "distance": 52,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 94,
+          "shade": 88
         }
       ]
     },
@@ -2325,8 +2325,8 @@
           "from": 109,
           "to": 11,
           "distance": 41,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 28,
+          "shade": 72
         }
       ]
     },
@@ -2337,15 +2337,15 @@
           "from": 111,
           "to": 7,
           "distance": 57,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 93,
+          "shade": 61
         },
         {
           "from": 7,
           "to": 110,
           "distance": 55,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 30,
+          "shade": 48
         }
       ]
     },
@@ -2356,8 +2356,8 @@
           "from": 4,
           "to": 112,
           "distance": 117,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 53,
+          "shade": 78
         }
       ]
     },
@@ -2368,8 +2368,8 @@
           "from": 1,
           "to": 4,
           "distance": 432,
-          "beauty": 50,
-          "shade": 50,
+          "beauty": 78,
+          "shade": 40,
           "shape": [
             {
               "x": 478,
@@ -2390,8 +2390,8 @@
           "from": 27,
           "to": 49,
           "distance": 127,
-          "beauty": 50,
-          "shade": 50,
+          "beauty": 90,
+          "shade": 91,
           "shape": [
             {
               "x": 340.7,
@@ -2412,8 +2412,8 @@
           "from": 116,
           "to": 69,
           "distance": 62,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 87,
+          "shade": 52
         }
       ]
     },
@@ -2424,8 +2424,8 @@
           "from": 119,
           "to": 117,
           "distance": 69,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 21,
+          "shade": 81
         }
       ]
     },
@@ -2436,8 +2436,8 @@
           "from": 120,
           "to": 118,
           "distance": 69,
-          "beauty": 50,
-          "shade": 50
+          "beauty": 58,
+          "shade": 85
         }
       ]
     }
