@@ -164,14 +164,7 @@ func FindRoute(dataset Dataset, from, to int, metric Metric) (RouteResult, error
 		}, nil
 	}
 
-	var found foundPath
-	var reachable bool
-	switch metric {
-	case MetricDistance:
-		found, reachable = shortestPath(g, from, to)
-	case MetricBeauty, MetricShade:
-		found, reachable = bestSimplePath(g, from, to, metric)
-	}
+	found, reachable := bestPath(g, from, to, metric)
 	if !reachable {
 		return RouteResult{
 			Reachable: false,
@@ -215,6 +208,7 @@ type foundPath struct {
 }
 
 type pathLabel struct {
+	metric         Metric
 	distance       int
 	segments       int
 	beauty         int
@@ -259,11 +253,17 @@ func (h *labelHeap) Pop() any {
 	return item
 }
 
-func shortestPath(g *graph, from, to int) (foundPath, bool) {
+// bestPath uses the same label-setting structure for all metrics. Distance is
+// exact Dijkstra. Beauty and shade prioritize accumulated scores and finalize
+// each node once; this keeps the search fast and cycle-free, but is a greedy
+// approximation rather than an exact maximum simple path.
+func bestPath(g *graph, from, to int, metric Metric) (foundPath, bool) {
 	labels := make(map[int]pathLabel, len(g.nodes))
+	finalized := make(map[int]bool, len(g.nodes))
 	nextVersion := 0
 
 	startLabel := pathLabel{
+		metric:         metric,
 		nodes:          []int{from},
 		roads:          []int{},
 		segmentIndexes: []int{},
@@ -283,6 +283,10 @@ func shortestPath(g *graph, from, to int) (foundPath, bool) {
 		if !ok || current.version != item.label.version {
 			continue
 		}
+		if finalized[item.node] {
+			continue
+		}
+		finalized[item.node] = true
 		if item.node == to {
 			return foundPath{
 				nodeIDs:        current.nodes,
@@ -296,7 +300,11 @@ func shortestPath(g *graph, from, to int) (foundPath, bool) {
 		}
 
 		for _, edge := range g.adj[item.node] {
+			if finalized[edge.to] {
+				continue
+			}
 			candidate := pathLabel{
+				metric:         metric,
 				distance:       current.distance + edge.distance,
 				segments:       current.segments + 1,
 				beauty:         current.beauty + edge.beauty,
@@ -326,6 +334,18 @@ func appendCopy(values []int, value int) []int {
 }
 
 func comparePathLabels(a, b pathLabel) int {
+	if a.metric == MetricBeauty || a.metric == MetricShade {
+		aPrimary, bPrimary := a.beauty, b.beauty
+		if a.metric == MetricShade {
+			aPrimary, bPrimary = a.shade, b.shade
+		}
+		if aPrimary != bPrimary {
+			if aPrimary > bPrimary {
+				return -1
+			}
+			return 1
+		}
+	}
 	if a.distance != b.distance {
 		if a.distance < b.distance {
 			return -1
@@ -366,76 +386,6 @@ func compareIntSlices(a, b []int) int {
 	default:
 		return 0
 	}
-}
-
-func bestSimplePath(g *graph, from, to int, metric Metric) (foundPath, bool) {
-	maxEdgeScore := 0
-	for _, edges := range g.adj {
-		for _, edge := range edges {
-			if score := edgeScore(edge, metric); score > maxEdgeScore {
-				maxEdgeScore = score
-			}
-		}
-	}
-
-	var best foundPath
-	hasBest := false
-	visited := map[int]bool{from: true}
-	nodes := []int{from}
-	roads := []int{}
-	segmentIndexes := []int{}
-
-	var search func(node, distance, beauty, shade, segments int)
-	search = func(node, distance, beauty, shade, segments int) {
-		if node == to {
-			candidate := foundPath{
-				nodeIDs:        append([]int(nil), nodes...),
-				roadIDs:        append([]int(nil), roads...),
-				segmentIndexes: append([]int(nil), segmentIndexes...),
-				distance:       distance,
-				beauty:         beauty,
-				shade:          shade,
-				segments:       segments,
-			}
-			if !hasBest || betterFoundPath(candidate, best, metric) {
-				best = candidate
-				hasBest = true
-			}
-			return
-		}
-
-		if hasBest {
-			remainingNodes := len(g.nodes) - len(visited)
-			upperBound := totalForMetric(metric, beauty, shade) + maxEdgeScore*remainingNodes
-			if upperBound < totalForMetric(metric, best.beauty, best.shade) {
-				return
-			}
-		}
-
-		for _, edge := range g.adj[node] {
-			if visited[edge.to] {
-				continue
-			}
-			visited[edge.to] = true
-			nodes = append(nodes, edge.to)
-			roads = append(roads, edge.roadID)
-			segmentIndexes = append(segmentIndexes, edge.segmentIndex)
-			search(
-				edge.to,
-				distance+edge.distance,
-				beauty+edge.beauty,
-				shade+edge.shade,
-				segments+1,
-			)
-			segmentIndexes = segmentIndexes[:len(segmentIndexes)-1]
-			roads = roads[:len(roads)-1]
-			nodes = nodes[:len(nodes)-1]
-			delete(visited, edge.to)
-		}
-	}
-
-	search(from, 0, 0, 0, 0)
-	return best, hasBest
 }
 
 func buildRouteSteps(dataset Dataset, found foundPath) ([]RouteStep, []RouteLeg, error) {
@@ -489,39 +439,4 @@ func buildRouteSteps(dataset Dataset, found foundPath) ([]RouteStep, []RouteLeg,
 		leg.Shade += segment.Shade
 	}
 	return steps, legs, nil
-}
-
-func edgeScore(edge graphEdge, metric Metric) int {
-	if metric == MetricBeauty {
-		return edge.beauty
-	}
-	return edge.shade
-}
-
-func totalForMetric(metric Metric, beauty, shade int) int {
-	if metric == MetricBeauty {
-		return beauty
-	}
-	return shade
-}
-
-func betterFoundPath(candidate, best foundPath, metric Metric) bool {
-	candidatePrimary := totalForMetric(metric, candidate.beauty, candidate.shade)
-	bestPrimary := totalForMetric(metric, best.beauty, best.shade)
-	if candidatePrimary != bestPrimary {
-		return candidatePrimary > bestPrimary
-	}
-	if candidate.distance != best.distance {
-		return candidate.distance < best.distance
-	}
-	if candidate.segments != best.segments {
-		return candidate.segments < best.segments
-	}
-	if cmp := compareIntSlices(candidate.nodeIDs, best.nodeIDs); cmp != 0 {
-		return cmp < 0
-	}
-	if cmp := compareIntSlices(candidate.roadIDs, best.roadIDs); cmp != 0 {
-		return cmp < 0
-	}
-	return false
 }

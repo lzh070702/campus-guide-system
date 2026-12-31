@@ -1,6 +1,6 @@
 {
-  "nextNodeId": 113,
-  "nextRoadId": 71,
+  "nextNodeId": 122,
+  "nextRoadId": 75,
   "nodes": [
     {
       "id": 1,
@@ -331,8 +331,8 @@
       "id": 49,
       "type": "junction",
       "name": "",
-      "x": 326.4,
-      "y": 527.6
+      "x": 322.9,
+      "y": 527.4
     },
     {
       "id": 50,
@@ -767,6 +767,69 @@
       "name": "",
       "x": 618.5,
       "y": 191.8
+    },
+    {
+      "id": 113,
+      "type": "junction",
+      "name": "",
+      "x": 437.4,
+      "y": 833.4
+    },
+    {
+      "id": 114,
+      "type": "junction",
+      "name": "",
+      "x": 45.8,
+      "y": 825.8
+    },
+    {
+      "id": 115,
+      "type": "junction",
+      "name": "",
+      "x": 22,
+      "y": 789.3
+    },
+    {
+      "id": 116,
+      "type": "junction",
+      "name": "",
+      "x": 32.2,
+      "y": 756.3
+    },
+    {
+      "id": 117,
+      "type": "junction",
+      "name": "",
+      "x": 329.7,
+      "y": 831.8
+    },
+    {
+      "id": 118,
+      "type": "junction",
+      "name": "",
+      "x": 363.6,
+      "y": 831.7
+    },
+    {
+      "id": 119,
+      "type": "junction",
+      "name": "",
+      "x": 328.9,
+      "y": 767.3
+    },
+    {
+      "id": 120,
+      "type": "junction",
+      "name": "",
+      "x": 358.5,
+      "y": 768.1
+    },
+    {
+      "id": 121,
+      "type": "junction",
+      "name": "",
+      "x": 142.4,
+      "y": 47.7
     }
   ],
   "roads": [
@@ -1099,6 +1162,7 @@
     },
     {
       "id": 12,
+      "name": "博文路",
       "segments": [
         {
           "from": 42,
@@ -1115,10 +1179,16 @@
         },
         {
           "from": 45,
-          "to": 12,
+          "to": 121,
           "distance": 30,
           "beauty": 15,
-          "shade": 15
+          "shade": 15,
+          "shape": [
+            {
+              "x": 155.1,
+              "y": 89.2
+            }
+          ]
         }
       ]
     },
@@ -1157,6 +1227,13 @@
           "distance": 48,
           "beauty": 24,
           "shade": 24
+        },
+        {
+          "from": 45,
+          "to": 12,
+          "distance": 100,
+          "beauty": 50,
+          "shade": 50
         }
       ]
     },
@@ -1447,32 +1524,53 @@
       "id": 31,
       "segments": [
         {
-          "from": 9,
+          "from": 114,
           "to": 68,
-          "distance": 9,
-          "beauty": 5,
-          "shade": 5
+          "distance": 100,
+          "beauty": 50,
+          "shade": 50
         },
         {
           "from": 68,
           "to": 65,
-          "distance": 19,
-          "beauty": 9,
-          "shade": 9
+          "distance": 100,
+          "beauty": 50,
+          "shade": 50
         },
         {
           "from": 65,
           "to": 66,
-          "distance": 32,
-          "beauty": 16,
-          "shade": 16
+          "distance": 100,
+          "beauty": 50,
+          "shade": 50
         },
         {
           "from": 66,
+          "to": 117,
+          "distance": 83,
+          "beauty": 42,
+          "shade": 42
+        },
+        {
+          "from": 117,
           "to": 8,
-          "distance": 40,
-          "beauty": 20,
-          "shade": 20
+          "distance": 17,
+          "beauty": 8,
+          "shade": 8
+        },
+        {
+          "from": 8,
+          "to": 118,
+          "distance": 18,
+          "beauty": 9,
+          "shade": 9
+        },
+        {
+          "from": 118,
+          "to": 113,
+          "distance": 82,
+          "beauty": 41,
+          "shade": 41
         }
       ]
     },
@@ -1504,6 +1602,13 @@
       "id": 34,
       "segments": [
         {
+          "from": 115,
+          "to": 9,
+          "distance": 100,
+          "beauty": 50,
+          "shade": 50
+        },
+        {
           "from": 9,
           "to": 64,
           "distance": 100,
@@ -1516,18 +1621,25 @@
       "id": 35,
       "segments": [
         {
+          "from": 68,
+          "to": 9,
+          "distance": 58,
+          "beauty": 29,
+          "shade": 29
+        },
+        {
           "from": 9,
           "to": 69,
-          "distance": 42,
-          "beauty": 21,
-          "shade": 21
+          "distance": 100,
+          "beauty": 50,
+          "shade": 50
         },
         {
           "from": 69,
           "to": 63,
-          "distance": 58,
-          "beauty": 29,
-          "shade": 29
+          "distance": 100,
+          "beauty": 50,
+          "shade": 50
         }
       ]
     },
@@ -1937,8 +2049,8 @@
           "shade": 50,
           "shape": [
             {
-              "x": 495.8,
-              "y": 513.8
+              "x": 494.1,
+              "y": 514.7
             }
           ]
         }
@@ -2268,6 +2380,64 @@
               "y": 50.2
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "segments": [
+        {
+          "from": 27,
+          "to": 49,
+          "distance": 100,
+          "beauty": 50,
+          "shade": 50,
+          "shape": [
+            {
+              "x": 340.7,
+              "y": 460.4
+            },
+            {
+              "x": 316.2,
+              "y": 491.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "segments": [
+        {
+          "from": 116,
+          "to": 69,
+          "distance": 100,
+          "beauty": 50,
+          "shade": 50
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "segments": [
+        {
+          "from": 119,
+          "to": 117,
+          "distance": 100,
+          "beauty": 50,
+          "shade": 50
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "segments": [
+        {
+          "from": 120,
+          "to": 118,
+          "distance": 100,
+          "beauty": 50,
+          "shade": 50
         }
       ]
     }
